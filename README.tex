@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.5cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\lstset{
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    columns=fullflexible,
+    aboveskip=0.4em,
+    belowskip=0.4em
+}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\newcommand{\readmesection}[1]{\par\medskip\noindent\textbf{#1}\par\nobreak\smallskip}
+
+\begin{document}
+
+{\Large\bfseries COMP0002 C Coursework README}\par
+
+\readmesection{Introduction}
+The program starts with a grid of walls and uses recursive backtracking to carve a maze. It opens an entrance on the left edge and marks an exit on the right. DrawApp displays the maze on the background while a robot follows the right-hand wall on the foreground and stops at the exit marker.
+
+\readmesection{Files}
+\texttt{main.c} validates the seed and starts the program. \texttt{generate.c} carves the maze, \texttt{maze.c} draws the grid, \texttt{robot.c} implements movement and animation, and \texttt{solver.c} applies the right-hand rule. The matching headers in \texttt{include/} declare the types and functions shared by these files.
+
+\readmesection{Build and run}
+Use GCC with C11, a shell such as Bash, and Java 21 or later. Put the supplied \texttt{graphics.c} in \texttt{src/}, \texttt{graphics.h} in \texttt{include/}, and \texttt{drawapp-5.0.jar} in the project root. The C code uses the standard library and the supplied DrawApp graphics interface.
+
+From the project root, compile and run:
+\begin{lstlisting}
+gcc -std=c11 -Wall -Wextra -Iinclude src/*.c -o maze
+./maze | java -jar drawapp-5.0.jar
+\end{lstlisting}
+The default run uses a time-based seed. If GCC produces \texttt{maze.exe}, use \texttt{./maze.exe} in the run commands.
+
+Pass a nonzero seed to repeat the same maze on the same setup:
+\begin{lstlisting}
+./maze --generate 123 | java -jar drawapp-5.0.jar
+\end{lstlisting}
+DrawApp reports \texttt{Seed: 123} and animates the robot to the exit.
+
+\readmesection{References and acknowledgements}
+Recursive backtracking. \href{https://professor-l.github.io/mazes/}{Professor L's maze generation guide}.\par
+Direction shuffle and random sizes. \href{https://www.geeksforgeeks.org/dsa/shuffle-a-given-array-using-fisher-yates-shuffle-algorithm/}{GeeksforGeeks on Fisher--Yates} and \href{https://www.geeksforgeeks.org/c/c-rand-function/}{\texttt{rand()}}.\par
+Numeric conversion. \href{https://forum.arduino.cc/t/string-to-unsigned-long/697936}{Arduino Forum discussion} and the \href{https://sourceware.org/glibc/manual/latest/html_node/Parsing-of-Integers.html}{GNU C Library manual}.\par
+OpenAI Codex assisted with seed validation and drawing the robot.
+
+\end{document}
